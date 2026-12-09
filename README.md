@@ -1,37 +1,40 @@
-# Meta Earth Uganda Hub — Public MVP
+# Meta Earth Uganda Hub — corrected public app package
 
-Independent community learning project. Not an official Meta Earth app, service or representative.
+Independent community learning and onboarding initiative. This is not an official Meta Earth app, service, office or representative.
 
-## Deploy
-Upload the contents of this folder to the Netlify site. Keep `index.html` at the publish root. The site requires HTTPS for PWA features.
+## Included
+- Responsive learning hub with four beginner Web3 lessons and local-only progress tracking.
+- ME Pass guide linking to official Meta Earth information and Developer Center.
+- Uganda community WhatsApp channel link.
+- Ambassador expression-of-interest form with residence and intended mobilisation geography.
+- Privacy notice, thank-you page, PWA manifest, service worker and app icon.
+- Netlify deployment configuration.
 
-## Ambassador form setup
-The static HTML includes a Netlify Forms form named `ambassador-interest`. In Netlify, open the site’s **Forms** area and enable **form detection** before or immediately after deploying this version. Netlify scans the deployed HTML and lists submissions in the site dashboard. Configure an email notification under **Forms → Submission notifications** and send it to an authorised project mailbox. Test with a real, consenting email address after deployment. Until form detection is enabled and a test submission is confirmed in the dashboard, do not advertise the form as receiving applications.
+## Ambassador form fields
+The form collects name, email, residence country/region/district/town, intended mobilisation region/district/town, contribution area and consent. The hidden honeypot field helps reduce automated spam. It does not ask for passwords, OTPs, seed phrases, private keys or identity documents.
 
-Submissions contain personal information. Restrict dashboard access to authorised administrators, review submissions periodically, and delete or anonymise records when no longer needed. The privacy notice is in `privacy.html`.
+## Deploy to Netlify
+1. Extract this ZIP. The `index.html` file must be at the publish root.
+2. In Netlify, open the existing site and deploy this folder (or connect the correct GitHub repository and set the publish directory to `.`).
+3. Confirm the deployed page is served over HTTPS.
+4. Open the site's Forms area and ensure form detection is enabled. Netlify detects static HTML forms during deploy when configured.
+5. Check that `ambassador-interest` appears in the Forms dashboard.
+6. Configure submission notifications for an authorised project mailbox.
+7. Submit one clearly identified test application using a consenting test email address. Confirm it appears in Netlify Forms and that the thank-you page opens.
+8. Delete the test submission after verification if it is not needed.
+9. Do not advertise the form as live until steps 4–7 are complete.
 
-## Public launch notes
-The page copy is designed to welcome beginners without promising earnings, guaranteed outcomes or official Meta Earth affiliation. Keep the independent-project disclaimer visible. Do not add claims about rewards, jobs, investment returns or official status unless independently verified and authorised.
+## PWA verification
+- Deploy on HTTPS.
+- Open the site in Chrome/Edge on desktop and Android; use the browser install control.
+- On iPhone/iPad Safari, use Share → Add to Home Screen.
+- Test offline after the first online visit. Form submissions and external links require internet access.
 
-## PWA
-`manifest.webmanifest`, `sw.js` and `assets/icon.svg` support installation and caching on compatible browsers. Users can install from the visible Install app control or browser menu. HTTPS is required.
+## Privacy and operations
+- Restrict Netlify dashboard access to authorised administrators.
+- Review submissions periodically and delete/anonymise them when no longer needed.
+- Do not collect sensitive account credentials or identity documents.
+- The privacy notice explains the intended data use and Netlify processing. Confirm the project contact/response process before launch.
 
-## Learning progress
-Lesson progress is stored locally in the visitor’s browser using localStorage. It is not centrally synced and is not visible to the project team. Visitors can reset their progress.
-
-## Files
-- `index.html` — home and app sections
-- `styles.css` — responsive design
-- `app.js` — lesson interactions, local progress, install handling
-- `manifest.webmanifest` — PWA metadata
-- `sw.js` — service worker cache
-- `privacy.html` — privacy notice
-- `thank-you.html` — form success page
-- `assets/icon.svg` — app icon
-
-
-## Meta Earth invitation registration
-
-The Hub includes a community invitation panel linking to `https://i.mec.me/?c=5l7fqt4p`. Visitors complete registration and email verification directly on Meta Earth's website. The Hub does not collect registration credentials or verification codes. Visitors should confirm the referral code is displayed on the official registration page before proceeding. This is an independent community education initiative, not an official Meta Earth app or service.
-
-Deploy the contents of this folder with `index.html` at the site root.
+## Important limitations
+This package is a prepared static-site build. It has not been deployed to your Netlify site, committed to GitHub, or tested against your Netlify dashboard. Netlify form receipt, notification delivery, production URL, and real-device PWA installation must be verified after deployment. No UBI, earnings, rewards, job, or official appointment is promised.
